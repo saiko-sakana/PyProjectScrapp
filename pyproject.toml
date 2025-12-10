@@ -1,0 +1,19 @@
+[tool.poetry]
+name = "pythonprojectscrapp"
+version = "0.1.0"
+description = ""
+authors = ["Vlad <66304105+gonzaleshafler@users.noreply.github.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+fastapi = "^0.124.0"
+uvicorn = "^0.38.0"
+pydantic-settings = "^2.12.0"
+sqlalchemy = "^2.0.44"
+asyncpg = "^0.31.0"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

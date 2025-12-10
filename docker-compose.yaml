@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  # Называем наш сервис "database" (database)
+  db:
+    image: postgres:15
+    container_name: spotify_db
+    # Если контейнер упадет, Docker сам его поднимет
+    restart: always
+    # Настройки доступа (в реальном проекте пароли прячут, но для обучения пока так)
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: spotify_app
+    # Пробрасываем порт: 5432 на твоем компе -> 5432 внутри контейнера
+    ports:
+      - "5432:5432"
+    # Сохраняем данные, чтобы они не исчезли при перезагрузке контейнера
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+# Объявляем том (хранилище) для данных
+volumes:
+  postgres_data:
