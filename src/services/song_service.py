@@ -17,8 +17,8 @@ class SongService:
     async def create_song(self, song: SongCreate):
         return await self.repo.create_song(song)
 
-    def update_song(self, song: SongUpdate):
-        return self.repo.update_song(song)
+    async def update_song(self, song_id: int, song: SongUpdate):
+        return await self.repo.update_song(song_id, song)
 
     def delete_song(self, song_id: int):
         return self.repo.delete_song(song_id)

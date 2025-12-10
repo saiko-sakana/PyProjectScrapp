@@ -1,3 +1,4 @@
+from typing import Optional
 from pydantic import BaseModel, ConfigDict
 
 class SongBase(BaseModel):
@@ -7,8 +8,9 @@ class SongBase(BaseModel):
 class SongCreate(SongBase):
     pass
 
-class SongUpdate(SongBase):
-    pass
+class SongUpdate(BaseModel):
+    title: Optional[str] = None
+    artist: Optional[str] = None
 
 class SongResponse(SongBase):
     id: int

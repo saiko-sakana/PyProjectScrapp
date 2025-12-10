@@ -13,7 +13,7 @@ from src.services.song_service import SongService
 router = APIRouter(prefix="/songs", tags=["Songs"])
 
 
-def set_song_service(db:Session = Depends(get_db))->SongService:
+def set_song_service(db:AsyncSession = Depends(get_db))->SongService:
     return SongService(db)
 
 @router.post("/", response_model=SongCreate, status_code=201)
@@ -26,9 +26,8 @@ async def get_all_songs(song_service: SongService = Depends(set_song_service)):
     return await song_service.get_all()
 
 
-@router.patch("/{song_id}", response_model=SongResponse)
-async def update_song(song_id:int, song_update:SongUpdate, session: AsyncSession = Depends(get_db)):
-    if await session.get(Song, song_id) is None:
+@router.patch("/{id}", response_model=SongResponse, status_code=200)
+async def update_song(song_id: int, song_update: SongUpdate, song_service: SongService = Depends(set_song_service)):
+    if not (updated_song := await song_service.update_song(song_id, song_update)):
         raise HTTPException(status_code=404, detail="Song not found")
-    session.refresh(song)
-    return
+    return updated_song
